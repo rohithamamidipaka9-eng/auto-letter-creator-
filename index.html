@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Letter Creator</title>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#0f172a;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+.container{
+    width:90%;
+    max-width:700px;
+    background:#1e293b;
+    padding:20px;
+    border-radius:10px;
+}
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:none;
+    border-radius:5px;
+}
+button{
+    padding:10px 20px;
+    background:#06b6d4;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+#output{
+    margin-top:20px;
+    background:#334155;
+    padding:15px;
+    white-space:pre-wrap;
+    border-radius:5px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Auto Letter Creator</h2>
+
+<input type="text" id="name" placeholder="Your Name">
+<input type="text" id="receiver" placeholder="Receiver Name">
+<input type="text" id="subject" placeholder="Subject">
+<textarea id="reason" placeholder="Reason"></textarea>
+
+<button onclick="generateLetter()">Generate Letter</button>
+
+<div id="output"></div>
+</div>
+
+<script>
+function generateLetter(){
+
+let name=document.getElementById("name").value;
+let receiver=document.getElementById("receiver").value;
+let subject=document.getElementById("subject").value;
+let reason=document.getElementById("reason").value;
+
+document.getElementById("output").innerText=
+`To,
+${receiver}
+
+Subject: ${subject}
+
+Dear Sir/Madam,
+
+I am ${name}. I am writing this letter regarding ${reason}.
+
+I kindly request you to consider my request.
+
+Thank you.
+
+Sincerely,
+${name}`;
+}
+</script>
+
+</body>
+</html>
